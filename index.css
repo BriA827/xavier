@@ -121,6 +121,10 @@ body{
   align-items: center;
 }
 
+.card_name>h1{
+  margin-bottom: 3%;
+}
+
 .cards{
  display: flex;
  flex-wrap: wrap;
