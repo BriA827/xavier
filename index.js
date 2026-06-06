@@ -7,6 +7,8 @@ incSize = document.querySelector(".increase")
 decSize = document.querySelector(".decrease")
 
 cards = document.querySelectorAll(".card")
+userText = document.querySelector(".userChar")
+selectText = document.querySelector(".selectChar")
 
 const imgMap = new Map
 let mapSet = "false"
@@ -28,7 +30,6 @@ selectBtn.addEventListener("click", () =>{
     }
 })
 
-
 resetBtn.addEventListener("click", () =>{
     cards.forEach((card) => {
         card.style.filter = "brightness(1)"
@@ -37,6 +38,10 @@ resetBtn.addEventListener("click", () =>{
     character.src = ""
     character.alt = ""
     character.style.display = "none"
+    selectText.textContent = ""
+    selectText.style.display = "none"
+    userText.textContent = ""
+    userText.style.display = "none"
 })
 
 incSize.addEventListener("click", () =>{
@@ -58,18 +63,25 @@ cards.forEach((card) => {
             character.alt = card.alt
             character.style.display = "block"
             selectBtn.style.background = "rgb(221, 217, 204)"
+            userText.textContent = card.alt
+            userText.style.display = "flex"
             char = "false"
         }
 
         else{
-            if (imgMap.get(card.src) == 1){
-            imgMap.set(card.src,.15)
-                card.style.filter = "brightness(.15)"
+            if (selectText.textContent == card.alt){
+                 if (imgMap.get(card.src) == 1){
+                    imgMap.set(card.src,.15)
+                    card.style.filter = "brightness(.15)"
+                }
+                else{
+                    imgMap.set(card.src,1)
+                    card.style.filter = "brightness(1)"
+                }
             }
-            else{
-                imgMap.set(card.src,1)
-                card.style.filter = "brightness(1)"
-            }
+           
+            selectText.textContent = card.alt
+            selectText.style.display = "flex"
         }
     })
 })
