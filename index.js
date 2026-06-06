@@ -1,0 +1,75 @@
+character = document.querySelector(".user_character")
+selectBtn = document.querySelector(".selectBtn")
+
+hideBtn = document.querySelector(".switch")
+resetBtn = document.querySelector(".resetBtn")
+incSize = document.querySelector(".increase")
+decSize = document.querySelector(".decrease")
+
+cards = document.querySelectorAll(".card")
+
+const imgMap = new Map
+let mapSet = "false"
+if (mapSet == "false"){
+    cards.forEach((card) => {
+        imgMap.set(card.src, 1)
+    })
+}
+
+let char = "false"
+selectBtn.addEventListener("click", () =>{
+    if (char == "false"){
+        selectBtn.style.background = "#2196F3"
+        char = "true"
+    }
+
+    else{
+        selectBtn.style.background = "rgb(221, 217, 204)"
+    }
+})
+
+
+resetBtn.addEventListener("click", () =>{
+    cards.forEach((card) => {
+        card.style.filter = "brightness(1)"
+        imgMap.set(card.src, 1)
+    })
+    character.src = ""
+    character.alt = ""
+    character.style.display = "none"
+})
+
+incSize.addEventListener("click", () =>{
+    cards.forEach((card) => {
+        card.style.width = String(Number(card.width) + 10) + "px"
+    })
+})
+
+decSize.addEventListener("click", () =>{
+    cards.forEach((card) => {
+        card.style.width = String(Number(card.width) - 10) + "px"
+    })
+})
+
+cards.forEach((card) => {
+    card.addEventListener("click", () => {
+        if (char == "true"){
+            character.src = card.src
+            character.alt = card.alt
+            character.style.display = "block"
+            selectBtn.style.background = "rgb(221, 217, 204)"
+            char = "false"
+        }
+
+        else{
+            if (imgMap.get(card.src) == 1){
+            imgMap.set(card.src,.15)
+                card.style.filter = "brightness(.15)"
+            }
+            else{
+                imgMap.set(card.src,1)
+                card.style.filter = "brightness(1)"
+            }
+        }
+    })
+})
