@@ -1,4 +1,5 @@
 character = document.querySelector(".user_character")
+randomBtn = document.querySelector(".randomBtn")
 selectBtn = document.querySelector(".selectBtn")
 
 hideBtn = document.querySelector(".switch")
@@ -17,6 +18,16 @@ if (mapSet == "false"){
         imgMap.set(card.src, 1)
     })
 }
+
+randomBtn.addEventListener("click", () =>{
+    let index = Math.floor(Math.random() * cards.length)
+    let chosen = cards[index]
+    character.src = chosen.src
+    character.alt = chosen.alt
+    character.style.display = "block"
+    userText.textContent = chosen.alt
+    userText.style.display = "flex"
+})
 
 let char = "false"
 selectBtn.addEventListener("click", () =>{
